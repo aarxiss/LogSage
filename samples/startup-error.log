@@ -1,0 +1,20 @@
+2026-12-10 09:41:02 INFO  [main] ua.demo.Application - Starting service
+2026-12-10 09:41:02 INFO  [main] ua.demo.Application - Profile: production
+2026-12-10 09:41:03 WARN  [main] ua.demo.ConnectionPool - Pool started with low minimum idle
+2026-12-10 09:42:11 ERROR [http-nio-8080-exec-2] ua.demo.OrderRepository - Database connection refused after 120 ms
+    at ua.demo.OrderRepository.open(OrderRepository.java:82)
+    at ua.demo.OrderRepository.findRecent(OrderRepository.java:54)
+    at ua.demo.OrderService.listRecent(OrderService.java:31)
+    at ua.demo.OrderController.recent(OrderController.java:28)
+2026-12-10 09:42:39 ERROR [http-nio-8080-exec-7] ua.demo.OrderRepository - Database connection refused after 435 ms
+    at ua.demo.OrderRepository.open(OrderRepository.java:82)
+    at ua.demo.OrderRepository.findRecent(OrderRepository.java:54)
+    at ua.demo.OrderService.listRecent(OrderService.java:31)
+2026-12-10 09:44:06 WARN  [scheduler-1] ua.demo.InvoiceClient - Request timed out while contacting invoice gateway
+    at ua.demo.InvoiceClient.send(InvoiceClient.java:106)
+    at ua.demo.InvoiceService.process(InvoiceService.java:67)
+2026-12-10 09:45:21 ERROR [http-nio-8080-exec-4] ua.demo.UserService - User profile cache returned null reference
+    at ua.demo.UserService.load(UserService.java:119)
+2026-12-10 09:47:56 FATAL [main] ua.demo.Worker - java.lang.OutOfMemoryError: Java heap space
+    at ua.demo.Worker.collect(Worker.java:207)
+    at ua.demo.Worker.run(Worker.java:90)

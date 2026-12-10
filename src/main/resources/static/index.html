@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151c"><title>LogSage — аналіз журналів Java</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="rail"><a class="brand" href="#" aria-label="LogSage"><span class="brand-mark">L</span><span>Log<span class="sage">Sage</span></span></a>
+    <nav aria-label="Основна навігація"><button class="rail-link active" title="Огляд"><span>▦</span></button><button class="rail-link" title="Звіти" id="reportsNav"><span>▤</span></button></nav>
+    <div class="rail-bottom"><span class="avatar">М</span></div>
+  </aside>
+  <main class="shell">
+    <header class="topbar"><div><span class="eyebrow">РОБОЧИЙ ПРОСТІР / ДІАГНОСТИКА</span><h1>Огляд</h1></div>
+      <div class="top-actions"><span class="status"><i></i>Сервіс активний</span><button class="icon-button" id="helpButton" aria-label="Довідка">?</button></div>
+    </header>
+    <section class="welcome"><div><p class="eyebrow">АНАЛІЗ ЖУРНАЛІВ JAVA</p><h2>Знайдіть причину збою.<br><span>Швидше.</span></h2><p class="welcome-copy">Завантажте лог, щоб згрупувати повтори, побачити рівень ризику та отримати конкретні кроки перевірки.</p></div>
+      <div class="signal-art" aria-hidden="true"><div class="signal-ring ring-one"></div><div class="signal-ring ring-two"></div><div class="signal-ring ring-three"></div><span class="signal-core">⌁</span><span class="signal-dot dot-one"></span><span class="signal-dot dot-two"></span></div>
+    </section>
+    <section class="stat-grid" aria-label="Зведення"><article class="stat-card"><span class="stat-label">ПРОЄКТИ</span><strong id="projectCount">—</strong><span class="stat-note">зареєстровано в просторі</span><span class="stat-icon">▧</span></article>
+      <article class="stat-card"><span class="stat-label">ПЕРЕВІРКИ</span><strong id="analysisCount">—</strong><span class="stat-note">у збереженій історії</span><span class="stat-icon">⌁</span></article>
+      <article class="stat-card alert-stat"><span class="stat-label">ВИСОКИЙ РИЗИК</span><strong id="riskCount">—</strong><span class="stat-note">critical і high знахідки</span><span class="stat-icon">△</span></article></section>
+    <section class="workspace-grid">
+      <div class="panel projects-panel"><div class="panel-head"><div><p class="eyebrow">КОНТЕКСТ</p><h2>Ваші проєкти</h2></div><button class="button button-secondary" id="newProject"><span>＋</span> Новий проєкт</button></div>
+        <div class="search-row"><label class="search-box"><span>⌕</span><input id="projectSearch" placeholder="Знайти проєкт…" aria-label="Знайти проєкт"></label><button class="filter-button" id="environmentFilter">Усі середовища <span>⌄</span></button></div>
+        <div id="projectList" class="project-list"><div class="loading">Завантаження проєктів…</div></div>
+      </div>
+      <div class="panel upload-panel"><div class="panel-head"><div><p class="eyebrow">НОВА ПЕРЕВІРКА</p><h2>Аналізувати журнал</h2></div><span class="step-number">01</span></div>
+        <p class="muted">Оберіть проєкт, потім додайте файл журналу.</p>
+        <label class="field-label" for="projectSelect">Проєкт</label><select id="projectSelect" class="select-field"><option value="">Оберіть проєкт</option></select>
+        <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Вибрати файл журналу"><input id="logFile" type="file" accept=".log,.txt,text/plain" hidden><div class="upload-icon">↑</div><strong>Перетягніть файл сюди</strong><span>або <button type="button" class="text-button" id="browseFile">оберіть на пристрої</button></span><small>LOG або TXT · до 10 МБ</small><div id="fileName" class="file-name"></div></div>
+        <button id="analyzeButton" class="button button-primary full-width" disabled>Запустити аналіз <span>→</span></button>
+        <div class="privacy-note"><span>◈</span> Файл аналізується локально у вашому робочому середовищі.</div>
+      </div>
+    </section>
+    <section class="panel history-panel" id="historyPanel"><div class="panel-head"><div><p class="eyebrow">ЗБЕРЕЖЕНІ РЕЗУЛЬТАТИ</p><h2>Останні перевірки</h2></div><button class="text-button" id="clearSelection">Очистити фільтр <span>↗</span></button></div>
+      <div class="table-wrap"><table><thead><tr><th>ФАЙЛ ЖУРНАЛУ</th><th>ПРОЄКТ</th><th>ЗНАХІДКИ</th><th>ДАТА</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty-row">Перевірки з’являться після першого аналізу.</td></tr></tbody></table></div>
+    </section>
+    <footer><span>LogSage <span class="sage">/</span> навчальний проєкт</span><span>Java · Spring Boot · JPA</span></footer>
+  </main>
+  <dialog id="projectDialog" class="modal"><form method="dialog" id="projectForm"><div class="modal-head"><div><p class="eyebrow">НАЛАШТУВАННЯ ПРОЄКТУ</p><h2 id="projectDialogTitle">Новий проєкт</h2></div><button class="icon-button" value="cancel" aria-label="Закрити">×</button></div><input type="hidden" id="editProjectId"><label class="field-label" for="projectName">Назва</label><input id="projectName" class="input-field" required maxlength="80" placeholder="Наприклад, payment-api"><label class="field-label" for="projectEnvironment">Середовище</label><select id="projectEnvironment" class="select-field"><option>Розробка</option><option>Тестування</option><option>Продакшн</option><option>Інше</option></select><p class="form-error" id="projectError"></p><div class="modal-actions"><button class="button button-secondary" value="cancel">Скасувати</button><button class="button button-primary" id="saveProject" value="default">Зберегти проєкт</button></div></form></dialog>
+  <dialog id="reportDialog" class="modal report-modal"><div id="reportContent"></div><div class="modal-actions"><button class="button button-secondary" id="downloadMarkdown">Завантажити Markdown</button><button class="button button-primary" id="closeReport">Закрити</button></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body></html>

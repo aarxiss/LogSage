@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/logsage}
+    username: ${DB_USER:logsage}
+    password: ${DB_PASSWORD:logsage}
+  jpa:
+    hibernate:
+      ddl-auto: update

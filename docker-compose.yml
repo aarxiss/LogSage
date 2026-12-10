@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: logsage
+      POSTGRES_USER: logsage
+      POSTGRES_PASSWORD: logsage
+    ports: ["5432:5432"]
+    volumes: ["logsage-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logsage -d logsage"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://db:5432/logsage
+      DB_USER: logsage
+      DB_PASSWORD: logsage
+    ports: ["8080:8080"]
+volumes:
+  logsage-data:
